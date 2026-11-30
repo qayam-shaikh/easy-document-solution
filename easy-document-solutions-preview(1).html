@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254a">
+  <meta name="description" content="Easy Document Solutions offers assistance with government document services, certificates, travel bookings, online forms and printing. Contact us on WhatsApp or phone.">
+  <meta name="robots" content="index, follow">
+  <title>Easy Document Solutions | Your Documents, Our Support</title>
+  <style>
+:root {
+  --navy: #10254a;
+  --navy-2: #173865;
+  --blue: #2463d8;
+  --blue-soft: #eaf1ff;
+  --yellow: #ffd34f;
+  --yellow-2: #f5bd2f;
+  --ink: #18243a;
+  --muted: #657187;
+  --line: #e5eaf1;
+  --surface: #f7f9fc;
+  --white: #fff;
+  --green: #16845a;
+  --radius: 22px;
+  --shadow: 0 18px 55px rgba(15, 37, 74, .09);
+  --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+body { margin: 0; background: #fff; color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body, button, input { font-family: var(--font); }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; }
+svg { display: block; }
+.container { width: min(1160px, calc(100% - 44px)); margin-inline: auto; }
+.section { padding: 90px 0; }
+.skip-link { position: absolute; top: -60px; left: 16px; z-index: 9999; padding: 10px 14px; background: var(--yellow); color: var(--navy); border-radius: 9px; font-weight: 700; }
+.skip-link:focus { top: 12px; }
+
+.top-strip { background: var(--navy); color: rgba(255,255,255,.82); font-size: 11px; letter-spacing: .025em; }
+.top-strip__inner { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.top-strip__message { display: inline-flex; align-items: center; gap: 8px; }
+.status-dot { height: 6px; width: 6px; border-radius: 50%; background: #75d6a8; box-shadow: 0 0 0 4px rgba(117,214,168,.12); }
+.top-strip__location { color: rgba(255,255,255,.66); }
+
+.site-header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.94); border-bottom: 1px solid rgba(229,234,241,.8); backdrop-filter: blur(16px); }
+.nav-wrap { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.brand-mark { width: 42px; height: 42px; border-radius: 13px; background: var(--navy); color: #fff; display: grid; place-items: center; box-shadow: 0 7px 18px rgba(16,37,74,.17); }
+.brand-mark svg { width: 30px; height: 30px; }
+.brand-copy { display: flex; flex-direction: column; line-height: 1.05; }
+.brand-copy strong { color: var(--navy); font-size: 14px; font-weight: 800; letter-spacing: -.035em; }
+.brand-copy small { margin-top: 4px; color: #778399; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; }
+.primary-nav { display: flex; align-items: center; gap: 32px; }
+.nav-link { position: relative; color: #5c687c; font-size: 13px; font-weight: 700; transition: color .2s ease; }
+.nav-link:hover, .nav-link.is-active { color: var(--navy); }
+.nav-link.is-active::after { position: absolute; content: ''; height: 3px; left: 0; right: 0; bottom: -29px; border-radius: 3px; background: var(--yellow-2); }
+.button { min-height: 48px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent; border-radius: 13px; font-size: 13px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.button:hover { transform: translateY(-2px); }
+.button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+.button--nav { min-height: 42px; padding: 0 16px; background: var(--navy); color: #fff; border-radius: 11px; font-size: 12px; box-shadow: 0 7px 18px rgba(16,37,74,.14); }
+.button--primary { background: var(--yellow); color: var(--navy); box-shadow: 0 9px 22px rgba(245,189,47,.24); }
+.button--primary:hover, .button--yellow:hover { background: #ffdc70; box-shadow: 0 12px 28px rgba(245,189,47,.28); }
+.button--outline { border-color: #d9e0eb; color: var(--navy); background: #fff; }
+.button--outline:hover { border-color: var(--navy); box-shadow: 0 9px 24px rgba(16,37,74,.08); }
+.menu-toggle { display: none; }
+
+.hero { position: relative; overflow: hidden; padding: 70px 0 78px; background: linear-gradient(110deg, #fbfcff 0%, #f7f9fd 49%, #eff4ff 100%); }
+.hero::before { content: ''; position: absolute; width: 520px; height: 520px; right: -250px; top: -330px; border: 1px solid rgba(36,99,216,.11); border-radius: 50%; box-shadow: 0 0 0 40px rgba(36,99,216,.025), 0 0 0 80px rgba(36,99,216,.018); }
+.hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 40px; align-items: center; position: relative; z-index: 1; }
+.hero-copy { max-width: 560px; padding: 16px 0 24px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 17px; color: var(--blue); font-size: 10px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+.eyebrow-line { width: 25px; height: 2px; background: var(--yellow-2); border-radius: 2px; }
+.hero h1 { margin: 0; color: var(--navy); font-size: clamp(48px, 6.3vw, 76px); line-height: .99; letter-spacing: -.065em; font-weight: 800; }
+.hero h1 span { color: var(--blue); }
+.hero-lead { max-width: 490px; margin: 24px 0 29px; color: #657187; font-size: 16px; line-height: 1.8; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-note { margin-top: 23px; display: flex; align-items: center; gap: 9px; color: #728096; font-size: 12px; font-weight: 600; }
+.check-badge { display: inline-grid; place-items: center; width: 20px; height: 20px; background: #e2f6ec; color: var(--green); border-radius: 50%; font-size: 12px; font-weight: 900; }
+
+.hero-visual { min-height: 405px; position: relative; display: grid; place-items: center; isolation: isolate; }
+.visual-glow { position: absolute; z-index: -2; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(36,99,216,.16), rgba(36,99,216,.03) 68%, transparent 72%); }
+.visual-orbit { position: absolute; z-index: -1; border: 1px solid rgba(36,99,216,.13); border-radius: 50%; transform: rotate(-20deg); }
+.visual-orbit--one { width: 425px; height: 265px; }
+.visual-orbit--two { width: 480px; height: 320px; transform: rotate(27deg); border-color: rgba(245,189,47,.3); }
+.doc-card { position: absolute; width: 300px; min-height: 218px; border: 1px solid rgba(211,220,235,.9); background: rgba(255,255,255,.94); border-radius: 19px; box-shadow: 0 24px 55px rgba(16,37,74,.16); padding: 22px; }
+.doc-card--back { transform: translate(38px, -29px) rotate(8deg); opacity: .88; }
+.doc-card--front { transform: translate(-12px, 19px) rotate(-4deg); z-index: 1; }
+.doc-card__top { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #edf0f5; padding-bottom: 13px; }
+.mini-logo { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--yellow); color: var(--navy); font-size: 9px; font-weight: 900; }
+.mini-logo--blue { background: var(--blue); color: #fff; }
+.doc-tag { color: #9aa5b5; font-size: 8px; font-weight: 800; letter-spacing: .13em; }
+.doc-lines { display: grid; gap: 8px; width: 56%; margin-top: 25px; }
+.doc-lines i { height: 6px; background: #e8edf5; border-radius: 4px; }
+.doc-lines i:nth-child(2) { width: 78%; }.doc-lines i:nth-child(3) { width: 55%; }
+.doc-stamp { position: absolute; right: 24px; bottom: 32px; padding: 8px 11px; border: 1.5px solid rgba(22,132,90,.45); border-radius: 7px; color: var(--green); font-size: 8px; line-height: 1.4; font-weight: 900; letter-spacing: .08em; transform: rotate(-9deg); text-align: center; }
+.profile-row { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.profile-row > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.profile-row b { font-size: 13px; color: var(--navy); }.profile-row small { font-size: 10px; color: #8a96a8; }
+.profile-icon { width: 41px; height: 41px; border-radius: 13px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; }
+.profile-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.doc-lines--wide { width: 80%; margin-top: 18px; gap: 7px; }.doc-lines--wide i { height: 5px; }
+.visual-footer { display: flex; align-items: center; gap: 7px; margin-top: 18px; color: #8792a3; font-size: 9px; font-weight: 700; }
+.visual-dot { height: 6px; width: 6px; border-radius: 50%; background: #50ba84; }
+.floating-chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: 9px; background: #fff; padding: 11px 14px; border-radius: 13px; box-shadow: 0 12px 32px rgba(16,37,74,.12); border: 1px solid #edf0f5; }
+.floating-chip--left { left: 0; bottom: 41px; }.floating-chip--right { right: -2px; top: 42px; }
+.floating-chip > span:last-child { display: flex; flex-direction: column; line-height: 1.35; }.floating-chip b { font-size: 10px; color: var(--navy); }.floating-chip small { color: #8c97a8; font-size: 9px; }
+.chip-icon { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 9px; font-weight: 900; }.chip-icon--yellow { color: #9a6b00; background: #fff3c6; }.chip-icon--green { color: var(--green); background: #e5f7ee; }
+.visual-spark { position: absolute; color: var(--yellow-2); font-size: 23px; }.visual-spark--one { left: 15%; top: 18%; }.visual-spark--two { right: 12%; bottom: 15%; color: #6a9cf5; font-size: 18px; }
+
+.trust-row { border-bottom: 1px solid var(--line); background: #fff; }
+.trust-grid { display: grid; grid-template-columns: repeat(3,1fr); padding: 21px 0; }
+.trust-item { display: flex; align-items: center; justify-content: center; gap: 13px; min-height: 47px; border-right: 1px solid var(--line); }.trust-item:last-child { border: 0; }
+.trust-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; color: var(--blue); background: #edf3ff; font-size: 10px; font-weight: 900; }
+.trust-item span:last-child { display: flex; flex-direction: column; gap: 0; }.trust-item b { color: var(--navy); font-size: 12px; }.trust-item small { color: #8994a5; font-size: 10px; }
+
+.services-section { background: #fff; }
+.section-heading--row { display: flex; align-items: end; justify-content: space-between; gap: 38px; margin-bottom: 35px; }
+.section-heading h2, .about-copy h2 { margin: 0; color: var(--navy); font-size: clamp(36px, 4.3vw, 49px); line-height: 1.1; letter-spacing: -.06em; font-weight: 800; }
+.section-heading h2 span, .about-copy h2 span { color: var(--blue); }
+.section-heading > p { width: min(390px, 43%); margin: 0 0 4px; color: #788397; font-size: 13px; line-height: 1.8; }.section-heading > p strong { color: var(--navy); }
+.service-toolbar { display: grid; gap: 18px; margin-bottom: 33px; }
+.search-box { display: flex; align-items: center; gap: 11px; width: min(100%, 440px); height: 48px; padding: 0 14px; border: 1px solid #e2e8f1; border-radius: 12px; background: #fbfcfe; transition: border-color .2s, box-shadow .2s; }
+.search-box:focus-within { border-color: #8daeea; box-shadow: 0 0 0 4px rgba(36,99,216,.08); }
+.search-box svg { width: 18px; height: 18px; fill: none; stroke: #8793a5; stroke-width: 1.8; stroke-linecap: round; }.search-box input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }.search-box input::placeholder { color: #9aa4b3; }.search-box kbd { flex: 0 0 auto; padding: 2px 7px; border: 1px solid #e1e6ee; border-radius: 5px; color: #97a1b0; background: #fff; font-size: 10px; }
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.filter-chip { min-height: 33px; display: inline-flex; align-items: center; gap: 7px; padding: 0 12px; border: 1px solid #e6ebf2; border-radius: 100px; background: #fff; color: #758197; font-size: 10px; font-weight: 700; cursor: pointer; transition: .2s ease; }
+.filter-chip:hover { border-color: #b7c9e9; color: var(--blue); }.filter-chip.is-selected { color: #fff; background: var(--navy); border-color: var(--navy); }.filter-chip span { color: var(--navy); background: var(--yellow); padding: 1px 5px; border-radius: 20px; font-size: 9px; }
+.service-group { margin-top: 34px; }.service-group:first-child { margin-top: 0; }
+.service-group__heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 17px; padding-bottom: 15px; border-bottom: 1px solid #edf0f5; }
+.service-group__eyebrow { color: #a0aabb; font-size: 9px; font-weight: 800; letter-spacing: .16em; }.service-group__heading h3 { margin: 4px 0 1px; color: var(--navy); font-size: 19px; line-height: 1.3; letter-spacing: -.035em; }.service-group__heading p { margin: 0; color: #8a95a6; font-size: 11px; }
+.service-group__icon { width: 43px; height: 43px; border-radius: 13px; display: grid; place-items: center; color: var(--blue); background: var(--blue-soft); }.service-group__icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.service-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 13px; }
+.service-card { min-height: 200px; display: flex; flex-direction: column; padding: 17px; border: 1px solid #e8edf4; border-radius: 16px; background: #fff; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+.service-card:hover { transform: translateY(-4px); border-color: #cfdbef; box-shadow: 0 14px 33px rgba(16,37,74,.07); }
+.service-card[hidden], .service-group[hidden] { display: none !important; }
+.service-card__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }.service-icon { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: var(--blue); background: #eff4ff; }.service-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }.service-card__arrow { color: #bcc5d2; font-size: 15px; transition: color .2s; }.service-card:hover .service-card__arrow { color: var(--blue); }
+.service-card__category { display: block; color: #9aa4b4; text-transform: uppercase; letter-spacing: .12em; font-size: 8px; font-weight: 800; }.service-card h4 { margin: 5px 0 5px; color: var(--navy); font-size: 13px; line-height: 1.35; letter-spacing: -.02em; }.service-card p { margin: 0 0 13px; color: #8390a2; font-size: 10px; line-height: 1.55; }
+.service-enquire { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid #edf0f4; color: var(--blue); font-size: 10px; font-weight: 800; }.service-enquire span { font-size: 14px; transition: transform .2s; }.service-enquire:hover span { transform: translateX(3px); }
+.services-help { display: flex; align-items: center; gap: 12px; margin-top: 33px; padding: 18px 20px; border: 1px solid #e7edf5; border-radius: 15px; background: #f9fbff; }.help-mark { width: 30px; height: 30px; display: grid; place-items: center; flex: 0 0 auto; color: var(--navy); background: var(--yellow); border-radius: 50%; font-size: 15px; font-weight: 900; }.services-help > span:nth-child(2) { display: flex; flex-direction: column; line-height: 1.5; }.services-help b { color: var(--navy); font-size: 11px; }.services-help small { color: #8a95a5; font-size: 10px; }.text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-size: 11px; font-weight: 800; }.services-help .text-link { margin-left: auto; white-space: nowrap; }.text-link span { transition: transform .2s; }.text-link:hover span { transform: translateX(4px); }
+.no-results { padding: 45px 15px; text-align: center; border: 1px dashed #dfe6f0; border-radius: 16px; color: var(--muted); }.no-results-icon { display: block; color: #91a8d4; font-size: 38px; line-height: 1; }.no-results b { display: block; margin-top: 10px; color: var(--navy); }.no-results p { margin: 4px 0 12px; font-size: 12px; }.text-button { padding: 5px 10px; border: 0; background: none; color: var(--blue); font-weight: 800; cursor: pointer; }
+
+.how-section { position: relative; overflow: hidden; color: #fff; background: var(--navy); }
+.how-section::before { position: absolute; content: ''; width: 500px; height: 500px; left: -300px; bottom: -360px; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; box-shadow: 0 0 0 48px rgba(255,255,255,.025), 0 0 0 96px rgba(255,255,255,.018); }
+.how-grid { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: center; }
+.eyebrow--light { color: #a8c2f7; }.how-copy h2, .contact-main h2 { margin: 0; color: #fff; font-size: clamp(37px,4vw,48px); line-height: 1.08; letter-spacing: -.06em; }.how-copy h2 span, .contact-main h2 span { color: var(--yellow); }
+.how-copy > p { max-width: 390px; margin: 17px 0 25px; color: #a8b5ca; font-size: 13px; line-height: 1.8; }.button--light { background: #fff; color: var(--navy); }.button--light span { font-size: 17px; }.button--light:hover { background: var(--yellow); }
+.steps-list { border-top: 1px solid rgba(255,255,255,.16); }.step-item { display: grid; grid-template-columns: 43px 1fr 22px; align-items: start; gap: 16px; padding: 21px 0; border-bottom: 1px solid rgba(255,255,255,.16); }.step-number { color: var(--yellow); font-size: 11px; font-weight: 900; letter-spacing: .08em; }.step-item h3 { margin: -4px 0 3px; color: #fff; font-size: 15px; letter-spacing: -.02em; }.step-item p { margin: 0; color: #9caec7; font-size: 11px; line-height: 1.7; }.step-arrow { color: #93a9ca; font-size: 17px; text-align: right; }
+
+.about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 95px; align-items: center; }
+.about-art { min-height: 340px; position: relative; display: grid; place-items: center; background: #f4f7fd; border-radius: 24px; overflow: hidden; }
+.about-art__circle { width: 235px; height: 235px; border: 1px solid rgba(36,99,216,.22); border-radius: 50%; background: radial-gradient(circle, #e4edff 0 41%, transparent 42%); box-shadow: 0 0 0 27px rgba(36,99,216,.035), 0 0 0 55px rgba(36,99,216,.025); }
+.about-note { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--navy); }.about-note__icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 12px; border-radius: 15px; color: var(--navy); background: var(--yellow); font-size: 22px; box-shadow: 0 10px 22px rgba(245,189,47,.2); }.about-note b { font-size: 19px; line-height: 1.15; letter-spacing: -.04em; }.about-note small { margin-top: 8px; color: #8794a8; font-size: 10px; line-height: 1.5; }
+.about-mini-card { position: absolute; right: 20px; bottom: 23px; display: flex; align-items: center; gap: 9px; padding: 11px 14px; background: #fff; border: 1px solid #e8edf5; border-radius: 12px; box-shadow: 0 12px 30px rgba(16,37,74,.1); }.mini-check { display: grid; place-items: center; width: 29px; height: 29px; color: var(--green); background: #e4f6ed; border-radius: 9px; font-weight: 900; }.about-mini-card span:last-child { display: flex; flex-direction: column; line-height: 1.4; }.about-mini-card b { color: var(--navy); font-size: 10px; }.about-mini-card small { color: #8c97a8; font-size: 9px; }
+.about-copy h2 { margin-bottom: 19px; }.about-copy > p { margin: 0 0 13px; color: #788497; font-size: 13px; line-height: 1.85; }.about-points { display: flex; flex-wrap: wrap; gap: 14px 19px; margin: 21px 0 23px; }.about-points span { display: inline-flex; align-items: center; gap: 7px; color: #4f6079; font-size: 10px; font-weight: 700; }.about-points i { display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #e4f6ed; color: var(--green); font-size: 9px; font-style: normal; font-weight: 900; }
+
+.contact-section { padding-top: 20px; padding-bottom: 80px; }
+.contact-panel { display: grid; grid-template-columns: 1fr .9fr; overflow: hidden; border-radius: 23px; background: var(--blue); box-shadow: 0 20px 50px rgba(36,99,216,.16); }
+.contact-main { position: relative; overflow: hidden; padding: 52px 55px; background: linear-gradient(135deg, #16396d 0%, #10254a 100%); }.contact-main::after { position: absolute; content: ''; width: 360px; height: 360px; right: -240px; bottom: -250px; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; box-shadow: 0 0 0 35px rgba(255,255,255,.025), 0 0 0 70px rgba(255,255,255,.018); }.contact-main h2 { font-size: clamp(36px,4vw,46px); }.contact-main > p { margin: 15px 0 23px; color: #afbdd1; font-size: 12px; }.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; position: relative; z-index: 1; }.button--yellow { background: var(--yellow); color: var(--navy); }.button--dark-outline { color: #fff; border-color: rgba(255,255,255,.25); background: transparent; }.button--dark-outline:hover { background: rgba(255,255,255,.08); }
+.contact-details { display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 40px 42px; background: #f5f8ff; }.contact-detail { display: flex; gap: 13px; align-items: flex-start; }.detail-icon { display: grid; place-items: center; width: 37px; height: 37px; flex: 0 0 auto; border-radius: 11px; color: var(--blue); background: #e4edff; }.detail-icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }.contact-detail > div { display: flex; flex-direction: column; line-height: 1.5; }.contact-detail small { color: #8b99ad; font-size: 8px; font-weight: 900; letter-spacing: .15em; }.contact-detail b { margin: 4px 0 1px; color: var(--navy); font-size: 12px; }.contact-detail span:not(.detail-icon) { color: #8995a8; font-size: 10px; }.detail-link { width: fit-content; margin-top: 4px; color: var(--blue); font-size: 10px; font-weight: 800; }.detail-link.is-placeholder { color: #a1aaba; pointer-events: none; }
+
+.disclaimer-section { background: #f8fafc; border-top: 1px solid #edf0f5; }.disclaimer-inner { display: flex; align-items: flex-start; gap: 11px; padding: 17px 0; }.disclaimer-icon { flex: 0 0 auto; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; color: #66768c; background: #e8edf4; font-family: Georgia,serif; font-size: 13px; font-weight: 700; }.disclaimer-inner p { margin: 0; color: #8591a2; font-size: 9px; line-height: 1.7; }.disclaimer-inner strong { color: #5b687d; }
+.site-footer { background: #0b1b36; color: rgba(255,255,255,.65); }.footer-top { display: flex; align-items: center; gap: 30px; padding: 29px 0 24px; }.brand--footer .brand-mark { color: var(--navy); background: var(--yellow); box-shadow: none; }.brand--footer .brand-copy strong { color: #fff; }.brand--footer .brand-copy small { color: #8190a7; }.footer-tagline { margin: 0; color: #9caac0; font-size: 10px; }.footer-links { display: flex; gap: 21px; margin-left: auto; }.footer-links a { color: #9caac0; font-size: 10px; font-weight: 700; transition: color .2s; }.footer-links a:hover { color: #fff; }.footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding: 14px 0 20px; border-top: 1px solid rgba(255,255,255,.1); color: #71819b; font-size: 9px; }
+.mobile-cta { display: none; }
+.toast { position: fixed; z-index: 300; left: 50%; bottom: 25px; transform: translate(-50%, 18px); opacity: 0; pointer-events: none; max-width: calc(100% - 30px); padding: 12px 16px; border-radius: 11px; background: var(--navy); color: #fff; box-shadow: 0 12px 35px rgba(9,26,52,.23); font-size: 11px; font-weight: 600; text-align: center; transition: opacity .2s ease, transform .2s ease; }.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 980px) {
+  .primary-nav { gap: 21px; }
+  .hero-grid { gap: 12px; }.hero-visual { transform: scale(.92); }
+  .service-grid { grid-template-columns: repeat(3,1fr); }
+  .how-grid { gap: 45px; }.about-grid { gap: 55px; }
+  .contact-main { padding: 43px 38px; }.contact-details { padding: 35px 30px; }
+}
+@media (max-width: 740px) {
+  html { scroll-padding-top: 75px; }
+  body { padding-bottom: 68px; }
+  .container { width: min(100% - 34px, 540px); }
+  .section { padding: 64px 0; }
+  .top-strip__inner { min-height: 31px; }.top-strip__location { display: none; }
+  .nav-wrap { min-height: 68px; }.brand-mark { width: 38px; height: 38px; border-radius: 11px; }.brand-mark svg { width: 27px; height: 27px; }.brand-copy strong { font-size: 13px; }
+  .menu-toggle { width: 42px; height: 42px; border: 1px solid #e7ecf4; border-radius: 12px; background: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; cursor: pointer; }.menu-toggle span { width: 17px; height: 2px; border-radius: 2px; background: var(--navy); transition: transform .2s, opacity .2s; }.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+  .primary-nav { position: absolute; top: 67px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 17px 17px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 18px 24px rgba(16,37,74,.09); }.primary-nav.is-open { display: flex; }.nav-link { padding: 12px 5px; border-bottom: 1px solid #f0f2f6; }.nav-link.is-active::after { display: none; }.button--nav { margin-top: 12px; min-height: 45px; }
+  .hero { padding: 51px 0 48px; }.hero-grid { grid-template-columns: 1fr; gap: 0; }.hero-copy { padding: 0; }.eyebrow { margin-bottom: 13px; font-size: 9px; }.hero h1 { font-size: clamp(46px, 12.5vw, 65px); }.hero-lead { margin: 18px 0 23px; font-size: 13px; line-height: 1.75; }.hero-actions { display: grid; grid-template-columns: 1.25fr .85fr; gap: 9px; }.button { min-height: 47px; padding: 0 13px; font-size: 11px; border-radius: 12px; }.hero-note { margin-top: 17px; font-size: 10px; }
+  .hero-visual { min-height: 315px; transform: scale(.78); transform-origin: center top; margin: 22px -25px -40px; }.doc-card { width: 275px; }.visual-orbit--one { width: 370px; }.visual-orbit--two { width: 410px; }.floating-chip--left { left: 2%; bottom: 23px; }.floating-chip--right { right: 0; top: 26px; }
+  .trust-grid { padding: 14px 0; grid-template-columns: repeat(3,1fr); }.trust-item { flex-direction: column; text-align: center; gap: 5px; min-height: 77px; }.trust-icon { width: 28px; height: 28px; border-radius: 9px; font-size: 9px; }.trust-item b { font-size: 9px; }.trust-item small { font-size: 8px; }
+  .section-heading--row { display: block; margin-bottom: 25px; }.section-heading h2, .about-copy h2 { font-size: 38px; }.section-heading > p { width: 100%; margin-top: 14px; font-size: 11px; }
+  .service-toolbar { gap: 13px; margin-bottom: 25px; }.search-box { width: 100%; height: 46px; }.filter-row { flex-wrap: nowrap; overflow-x: auto; padding: 1px 0 7px; margin-right: -17px; scrollbar-width: none; }.filter-row::-webkit-scrollbar { display: none; }.filter-chip { flex: 0 0 auto; }
+  .service-group { margin-top: 27px; }.service-group__heading { margin-bottom: 12px; }.service-group__heading h3 { font-size: 17px; }.service-group__heading p { max-width: 270px; font-size: 9px; }.service-group__icon { width: 37px; height: 37px; }.service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }.service-card { min-height: 190px; padding: 13px 12px; border-radius: 14px; }.service-card__top { margin-bottom: 10px; }.service-icon { width: 33px; height: 33px; border-radius: 9px; }.service-icon svg { width: 18px; height: 18px; }.service-card__category { font-size: 7px; }.service-card h4 { font-size: 11px; }.service-card p { font-size: 9px; }.service-enquire { font-size: 9px; }
+  .services-help { align-items: flex-start; flex-wrap: wrap; gap: 9px; margin-top: 25px; padding: 14px; }.services-help > span:nth-child(2) { flex: 1; }.services-help small { font-size: 9px; }.services-help .text-link { flex-basis: 100%; margin-left: 39px; }
+  .how-grid { grid-template-columns: 1fr; gap: 30px; }.how-copy h2, .contact-main h2 { font-size: 39px; }.how-copy > p { margin: 13px 0 19px; font-size: 11px; }.step-item { padding: 17px 0; grid-template-columns: 35px 1fr 18px; gap: 10px; }.step-item h3 { font-size: 13px; }.step-item p { font-size: 10px; }
+  .about-grid { grid-template-columns: 1fr; gap: 32px; }.about-art { min-height: 275px; order: 2; }.about-art__circle { width: 195px; height: 195px; }.about-copy { order: 1; }.about-copy h2 { margin-bottom: 14px; }.about-copy > p { font-size: 11px; }.about-points { gap: 10px 14px; margin: 17px 0 19px; }.about-points span { font-size: 9px; }
+  .contact-section { padding-top: 0; padding-bottom: 50px; }.contact-panel { grid-template-columns: 1fr; border-radius: 19px; }.contact-main { padding: 36px 25px 31px; }.contact-main h2 { font-size: 38px; }.contact-main > p { font-size: 10px; }.contact-actions { display: grid; grid-template-columns: 1fr 1fr; }.contact-details { padding: 27px 25px; gap: 19px; }.contact-detail b { font-size: 11px; }
+  .disclaimer-inner { padding: 14px 0; }.disclaimer-inner p { font-size: 8px; }
+  .footer-top { flex-wrap: wrap; gap: 12px 18px; padding: 25px 0 19px; }.footer-tagline { font-size: 9px; }.footer-links { width: 100%; order: 3; margin: 6px 0 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); justify-content: space-between; gap: 8px; }.footer-links a { font-size: 9px; }.footer-bottom { flex-direction: column; gap: 4px; padding-bottom: 17px; font-size: 8px; }
+  .mobile-cta { position: fixed; z-index: 150; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1.2fr .8fr; gap: 8px; padding: 9px 14px calc(9px + env(safe-area-inset-bottom)); border-top: 1px solid #e8edf4; background: rgba(255,255,255,.96); backdrop-filter: blur(15px); box-shadow: 0 -8px 25px rgba(16,37,74,.08); }.mobile-cta a { min-height: 43px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 11px; font-size: 11px; font-weight: 800; }.mobile-cta__whatsapp { background: var(--yellow); color: var(--navy); }.mobile-cta__call { background: var(--navy); color: #fff; }.mobile-cta a span { font-size: 14px; }
+  .toast { bottom: 78px; font-size: 10px; }
+}
+@media (max-width: 380px) {
+  .container { width: calc(100% - 28px); }.hero h1 { font-size: 43px; }.hero-visual { transform: scale(.7); margin-inline: -48px; }.service-grid { gap: 7px; }.service-card { min-height: 196px; padding: 11px 10px; }.service-card h4 { font-size: 10px; }.service-enquire { font-size: 8px; }.section-heading h2, .about-copy h2 { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="top-strip">
+    <div class="container top-strip__inner">
+      <span class="top-strip__message"><span class="status-dot"></span> Personal assistance for everyday document work</span>
+      <span class="top-strip__location" id="top-location">Online and in-person assistance</span>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="Easy Document Solutions home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M11 4.75h12l8 8V33a2.25 2.25 0 0 1-2.25 2.25h-17.5A2.25 2.25 0 0 1 9 33V7a2.25 2.25 0 0 1 2-2.25Z" stroke="currentColor" stroke-width="2.2"/><path d="M23 5v8h8M14 20h12M14 25h12M14 30h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="m5 13 3-3m-3 3 3 3" stroke="#f7c948" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong id="brand-name">Easy Document</strong><small>Solutions</small></span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link is-active" href="#home">Home</a>
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="button button--nav js-whatsapp" href="#contact" data-message="Hello, I would like to know more about your services.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.8a8.1 8.1 0 0 1-11.9 7.1L4 20l1.1-4.1A8.1 8.1 0 1 1 20.2 11.8Z"/><path d="M9 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5.8 1.2 1.5 2 1.9.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .3-.2 1.2-.8 1.6-.5.4-1.1.6-1.8.4-.7-.2-1.6-.6-2.8-1.7-1.4-1.3-2.3-2.9-2.6-3.7-.3-.8 0-1.6.4-2.2Z"/></svg>
+          WhatsApp us
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> DOCUMENT & DIGITAL SERVICE CENTRE</div>
+          <h1>Document work,<br><span>made easier.</span></h1>
+          <p class="hero-lead">From government document assistance to online forms, travel bookings and printing — get clear, personal support in one place.</p>
+          <div class="hero-actions">
+            <a class="button button--primary js-whatsapp" href="#contact" data-message="Hello, I would like assistance with your document services.">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.8a8.1 8.1 0 0 1-11.9 7.1L4 20l1.1-4.1A8.1 8.1 0 1 1 20.2 11.8Z"/><path d="M9 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5.8 1.2 1.5 2 1.9.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .3-.2 1.2-.8 1.6-.5.4-1.1.6-1.8.4-.7-.2-1.6-.6-2.8-1.7-1.4-1.3-2.3-2.9-2.6-3.7-.3-.8 0-1.6.4-2.2Z"/></svg>
+              Chat on WhatsApp
+            </a>
+            <a class="button button--outline js-call" href="#contact">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8 9.4 7a1.6 1.6 0 0 1-.1 2l-1.2 1.3a14 14 0 0 0 5.6 5.6l1.3-1.2a1.6 1.6 0 0 1 2-.1l3.2 2.4a1.7 1.7 0 0 1 .5 2.1l-.8 1.6a2 2 0 0 1-2 1.1A18.5 18.5 0 0 1 2.2 5.9a2 2 0 0 1 1.1-2l1.6-.8A1.7 1.7 0 0 1 7 3.8Z"/></svg>
+              Call now
+            </a>
+          </div>
+          <div class="hero-note"><span class="check-badge" aria-hidden="true">✓</span> Not sure what you need? Just message us. We'll guide you.</div>
+        </div>
+
+        <div class="hero-visual" aria-label="Document services illustration">
+          <div class="visual-glow"></div>
+          <div class="visual-orbit visual-orbit--one"></div>
+          <div class="visual-orbit visual-orbit--two"></div>
+          <div class="doc-card doc-card--back"><div class="doc-card__top"><span class="mini-logo">EDS</span><span class="doc-tag">DOCUMENTS</span></div><div class="doc-lines"><i></i><i></i><i></i></div><div class="doc-stamp">VERIFIED<br>DETAILS</div></div>
+          <div class="doc-card doc-card--front">
+            <div class="doc-card__top"><span class="mini-logo mini-logo--blue">EDS</span><span class="doc-tag">SERVICE SUPPORT</span></div>
+            <div class="profile-row"><span class="profile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-3.5 3.3-5.3 7.5-5.3s6.7 1.8 7.5 5.3"/></svg></span><span><b>Personal assistance</b><small>One message away</small></span></div>
+            <div class="doc-lines doc-lines--wide"><i></i><i></i><i></i></div>
+            <div class="visual-footer"><span class="visual-dot"></span> Simple. Clear. Convenient.</div>
+          </div>
+          <div class="floating-chip floating-chip--left"><span class="chip-icon chip-icon--yellow">✓</span><span><b>25 services</b><small>In one place</small></span></div>
+          <div class="floating-chip floating-chip--right"><span class="chip-icon chip-icon--green">↗</span><span><b>Quick enquiry</b><small>Via WhatsApp</small></span></div>
+          <span class="visual-spark visual-spark--one">✳</span><span class="visual-spark visual-spark--two">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-row" aria-label="Service highlights">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">01</span><span><b>Easy to reach</b><small>Call or WhatsApp</small></span></div>
+        <div class="trust-item"><span class="trust-icon">02</span><span><b>Personal guidance</b><small>Help at every step</small></span></div>
+        <div class="trust-item"><span class="trust-icon">03</span><span><b>Many services</b><small>One convenient place</small></span></div>
+      </div>
+    </section>
+
+    <section class="services-section section" id="services">
+      <div class="container">
+        <div class="section-heading section-heading--row">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> WHAT WE OFFER</div><h2>Services for your<br><span>everyday needs.</span></h2></div>
+          <p>Find the service you need and tap <strong>Enquire on WhatsApp</strong>. Your message will be prepared for you — just press send.</p>
+        </div>
+
+        <div class="service-toolbar">
+          <label class="search-box" for="service-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="service-search" type="search" placeholder="Search a service..." autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <div class="filter-row" id="category-filters" aria-label="Filter services">
+            <button class="filter-chip is-selected" type="button" data-filter="all">All services <span>25</span></button>
+            <button class="filter-chip" type="button" data-filter="identity">ID & cards</button>
+            <button class="filter-chip" type="button" data-filter="certificates">Certificates</button>
+            <button class="filter-chip" type="button" data-filter="legal">Legal</button>
+            <button class="filter-chip" type="button" data-filter="travel">Travel</button>
+            <button class="filter-chip" type="button" data-filter="digital">Digital & print</button>
+          </div>
+        </div>
+
+        <div class="service-groups" id="service-groups" aria-live="polite"></div>
+        <div class="no-results" id="no-results" hidden>
+          <span class="no-results-icon">⌕</span><b>No services found</b><p>Try another search term or choose a different category.</p>
+          <button class="text-button" id="clear-search" type="button">Clear search</button>
+        </div>
+        <div class="services-help"><span class="help-mark">?</span><span><b>Can't find what you need?</b><small>Tell us what you're looking for. We'll let you know how we can help.</small></span><a class="text-link js-whatsapp" href="#contact" data-message="Hello, I need help with a service that is not listed on your website.">Ask us on WhatsApp <span>→</span></a></div>
+      </div>
+    </section>
+
+    <section class="how-section section" id="how-it-works">
+      <div class="container how-grid">
+        <div class="how-copy"><div class="eyebrow eyebrow--light"><span class="eyebrow-line"></span> SIMPLE PROCESS</div><h2>Getting help is<br><span>just a message away.</span></h2><p>No complicated forms. No need to figure everything out yourself. Just contact us and explain what you need.</p><a class="button button--light js-whatsapp" href="#contact" data-message="Hello, I need assistance. Please guide me.">Start a conversation <span>→</span></a></div>
+        <div class="steps-list">
+          <article class="step-item"><span class="step-number">01</span><div><h3>Choose your service</h3><p>Browse the list and find the service you need.</p></div><span class="step-arrow">↗</span></article>
+          <article class="step-item"><span class="step-number">02</span><div><h3>Contact us</h3><p>Tap WhatsApp or call us directly. You can also visit the centre.</p></div><span class="step-arrow">↗</span></article>
+          <article class="step-item"><span class="step-number">03</span><div><h3>We'll guide you</h3><p>We'll discuss the next steps and the documents required.</p></div><span class="step-arrow">✓</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section section" id="about">
+      <div class="container about-grid">
+        <div class="about-art"><div class="about-art__circle"></div><div class="about-note"><span class="about-note__icon">✳</span><b>Here to make<br>things simpler.</b><small>Your local document<br>service support</small></div><div class="about-mini-card"><span class="mini-check">✓</span><span><b>Personal support</b><small>Speak to a real person</small></span></div></div>
+        <div class="about-copy"><div class="eyebrow"><span class="eyebrow-line"></span> ABOUT US</div><h2>A little help can<br>make a <span>big difference.</span></h2><p>Easy Document Solutions brings a range of document, government service assistance, travel and digital services together in one convenient place.</p><p>Whether you are comfortable with online services or prefer speaking to someone directly, we're here to help you understand the process and take the next step.</p><div class="about-points"><span><i>✓</i> Easy communication</span><span><i>✓</i> Helpful guidance</span><span><i>✓</i> Multiple services</span></div><a class="text-link js-whatsapp" href="#contact" data-message="Hello, I would like to know more about Easy Document Solutions.">Get in touch <span>→</span></a></div>
+      </div>
+    </section>
+
+    <section class="contact-section section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="contact-main"><div class="eyebrow eyebrow--light"><span class="eyebrow-line"></span> LET'S TALK</div><h2>Need a hand with<br>your <span>documents?</span></h2><p>Tell us what you need. We'll help you understand the next step.</p><div class="contact-actions"><a class="button button--yellow js-whatsapp" href="#contact" data-message="Hello, I visited your website and would like to enquire about your services."> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.8a8.1 8.1 0 0 1-11.9 7.1L4 20l1.1-4.1A8.1 8.1 0 1 1 20.2 11.8Z"/><path d="M9 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5.8 1.2 1.5 2 1.9.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .3-.2 1.2-.8 1.6-.5.4-1.1.6-1.8.4-.7-.2-1.6-.6-2.8-1.7-1.4-1.3-2.3-2.9-2.6-3.7-.3-.8 0-1.6.4-2.2Z"/></svg> WhatsApp us</a><a class="button button--dark-outline js-call" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8 9.4 7a1.6 1.6 0 0 1-.1 2l-1.2 1.3a14 14 0 0 0 5.6 5.6l1.3-1.2a1.6 1.6 0 0 1 2-.1l3.2 2.4a1.7 1.7 0 0 1 .5 2.1l-.8 1.6a2 2 0 0 1-2 1.1A18.5 18.5 0 0 1 2.2 5.9a2 2 0 0 1 1.1-2l1.6-.8A1.7 1.7 0 0 1 7 3.8Z"/></svg> Call us</a></div></div>
+          <div class="contact-details">
+            <div class="contact-detail"><span class="detail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10.2c0 5.2-8 11-8 11s-8-5.8-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>VISIT US</small><b id="contact-address">Add your shop address</b><span id="contact-area">Add your area / city</span><a id="map-link" class="detail-link" href="#contact" target="_blank" rel="noopener noreferrer">Get directions ↗</a></div></div>
+            <div class="contact-detail"><span class="detail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8 9.4 7a1.6 1.6 0 0 1-.1 2l-1.2 1.3a14 14 0 0 0 5.6 5.6l1.3-1.2a1.6 1.6 0 0 1 2-.1l3.2 2.4a1.7 1.7 0 0 1 .5 2.1l-.8 1.6a2 2 0 0 1-2 1.1A18.5 18.5 0 0 1 2.2 5.9a2 2 0 0 1 1.1-2l1.6-.8A1.7 1.7 0 0 1 7 3.8Z"/></svg></span><div><small>CALL / WHATSAPP</small><b id="contact-phone">Add your contact number</b><span>Speak to us directly</span></div></div>
+            <div class="contact-detail"><span class="detail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><div><small>OPENING HOURS</small><b id="contact-hours">Add your working hours</b><span>Contact us to confirm availability</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="disclaimer-section">
+      <div class="container disclaimer-inner"><span class="disclaimer-icon">i</span><p><strong>Important:</strong> Easy Document Solutions is an independent service provider and is not a government website or government-affiliated portal. Service availability, official fees, processing times and approvals are determined by the relevant authorities. Please contact us to confirm details before proceeding.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <a class="brand brand--footer" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M11 4.75h12l8 8V33a2.25 2.25 0 0 1-2.25 2.25h-17.5A2.25 2.25 0 0 1 9 33V7a2.25 2.25 0 0 1 2-2.25Z" stroke="currentColor" stroke-width="2.2"/><path d="M23 5v8h8M14 20h12M14 25h12M14 30h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="brand-copy"><strong id="footer-brand-name">Easy Document</strong><small>Solutions</small></span></a>
+      <p class="footer-tagline">Your documents, our support.</p>
+      <div class="footer-links"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="current-year"></span> <span id="footer-business-name">Easy Document Solutions</span>. All rights reserved.</span><span>Made to make things simpler.</span></div>
+  </footer>
+
+  <div class="mobile-cta" aria-label="Quick contact actions"><a class="mobile-cta__whatsapp js-whatsapp" href="#contact" data-message="Hello, I visited your website and would like assistance."><span>◉</span> WhatsApp</a><a class="mobile-cta__call js-call" href="#contact"><span>⌕</span> Call now</a></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+/* Business contact details. Phone numbers use India's country code (91). */
+window.BUSINESS_CONFIG = {
+  name: "Easy Document Solutions",
+  tagline: "Your documents, our support.",
+  whatsappNumber: "919920709114",
+  phoneNumber: "919920709114",
+  address: "Shop No. 14, Opposite Ramzan Tea Stall, Road No. 14, Padma Nagar, Baiganwadi, Govandi, Mumbai 400043",
+  area: "Padma Nagar, Baiganwadi, Govandi, Mumbai",
+  workingHours: "Daily, 9:00 AM – 11:00 PM",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Shop%20No.%2014%2C%20Opposite%20Ramzan%20Tea%20Stall%2C%20Road%20No.%2014%2C%20Padma%20Nagar%2C%20Baiganwadi%2C%20Govandi%2C%20Mumbai%20400043",
+  email: ""
+};
+
+const BUSINESS = window.BUSINESS_CONFIG || {};
+
+const serviceGroups = [
+  {
+    key: "identity",
+    title: "Identity & government cards",
+    description: "Assistance with common identity and government card services.",
+    icon: "id",
+    services: [
+      ["Aadhaar Card", "New application and update assistance", "Aadhaar card"],
+      ["PAN Card", "New PAN and correction assistance", "PAN card"],
+      ["Voter ID Card", "New registration and correction assistance", "Voter ID card"],
+      ["Ayushman Bharat Card", "Help with the Ayushman Bharat card process", "Ayushman Bharat card"],
+      ["ABHA Health Card", "Assistance with ABHA health ID services", "ABHA Health Card"],
+      ["e-Shram Card", "Assistance with e-Shram registration", "e-Shram card"],
+      ["Labour Card", "Labour card service assistance", "Labour card"],
+      ["Ration Card", "New ration card and correction assistance", "Ration card"]
+    ]
+  },
+  {
+    key: "certificates",
+    title: "Government certificates",
+    description: "Get guidance on certificate-related services and processes.",
+    icon: "certificate",
+    services: [
+      ["Age, Nationality & Domicile Certificate", "Assistance with certificate applications", "Age, Nationality and Domicile Certificate"],
+      ["Income Certificate", "Assistance with income certificate applications", "Income Certificate"],
+      ["Maharashtra Rahivasi Dakhla", "Assistance with Maharashtra residence proof", "Maharashtra Rahivasi Dakhla"],
+      ["Senior Citizen Certificate", "Assistance with senior citizen certificate services", "Senior Citizen Certificate"],
+      ["Disability Certificate", "Guidance for disability certificate services", "Disability Certificate"]
+    ]
+  },
+  {
+    key: "legal",
+    title: "Legal documentation",
+    description: "Enquire about name-change documentation and related assistance.",
+    icon: "legal",
+    services: [
+      ["Gazette Name Change", "Assistance with Gazette name-change process", "Gazette Name Change"],
+      ["Name Change Affidavit", "Enquire about name-change affidavit assistance", "Name Change Affidavit"]
+    ]
+  },
+  {
+    key: "travel",
+    title: "Travel services",
+    description: "Get in touch for railway and flight booking assistance.",
+    icon: "travel",
+    services: [
+      ["Railway Ticket Booking", "Railway ticket booking assistance", "Railway Ticket Booking"],
+      ["Flight Ticket Booking", "Flight ticket booking assistance", "Flight Ticket Booking"]
+    ]
+  },
+  {
+    key: "digital",
+    title: "Digital & printing services",
+    description: "Everyday online, document and printing support.",
+    icon: "digital",
+    services: [
+      ["Online Form Filling", "Help completing online forms", "Online Form Filling"],
+      ["Photocopy / Xerox", "Black-and-white document photocopying", "Photocopy / Xerox"],
+      ["Colour Printout", "Colour document and image printing", "Colour Printout"],
+      ["Lamination", "Document and photo lamination", "Lamination"],
+      ["Scanning", "Scan paper documents to digital files", "Scanning"],
+      ["Passport Size Photo", "Passport-size photo service", "Passport Size Photo"],
+      ["PDF to Word / Word to PDF", "Convert documents between PDF and Word", "PDF to Word or Word to PDF"],
+      ["Address Change", "Assistance with address-change processes", "Address Change"]
+    ]
+  }
+];
+
+const icons = {
+  id: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.2"/><circle cx="8.5" cy="11" r="2.1"/><path d="M5.5 16c.6-1.5 1.6-2.2 3-2.2s2.4.7 3 2.2M14 10h4M14 14h4"/></svg>',
+  certificate: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 12h8M8 16h5"/><circle cx="17.5" cy="17.5" r="2.4"/><path d="m16.5 19.5-.5 2 1.5-1 1.5 1-.5-2"/></svg>',
+  legal: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v5M15 3v5h4M8 12h5M8 16h4M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="m15 17 4-4 2 2-4 4-3 1Z"/></svg>',
+  travel: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 14 8-2.5V4.7a1.7 1.7 0 0 1 3.4 0v5.7l6.2 2.1a1.5 1.5 0 0 1 0 2.8l-6.2 1.1v3.3l-2.1 1.1-2.1-3.8-5.3 1-1.2-1.5 4-2.8L3 15.7Z"/></svg>',
+  digital: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 8h10M7 12h6"/></svg>'
+};
+
+function cleanPhone(value) {
+  return String(value || "").replace(/\D/g, "");
+}
+function isValidPhone(value) {
+  return /^\d{10,15}$/.test(cleanPhone(value));
+}
+function whatsappUrl(message) {
+  const number = cleanPhone(BUSINESS.whatsappNumber);
+  if (!isValidPhone(number)) return "";
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+}
+function setWhatsAppLink(element, message) {
+  const url = whatsappUrl(message);
+  if (!url) {
+    element.setAttribute("href", "#contact");
+    element.dataset.notConfigured = "true";
+    element.setAttribute("aria-label", `${element.textContent.trim()}. WhatsApp contact number not configured yet.`);
+    return;
+  }
+  element.href = url;
+  element.target = "_blank";
+  element.rel = "noopener noreferrer";
+  element.removeAttribute("data-not-configured");
+}
+function setCallLink(element) {
+  const number = cleanPhone(BUSINESS.phoneNumber || BUSINESS.whatsappNumber);
+  if (!isValidPhone(number)) {
+    element.href = "#contact";
+    element.dataset.notConfigured = "true";
+    return;
+  }
+  element.href = `tel:+${number}`;
+  element.removeAttribute("data-not-configured");
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  window.clearTimeout(showToast.timer);
+  showToast.timer = window.setTimeout(() => toast.classList.remove("is-visible"), 3600);
+}
+
+function serviceCard(service, category) {
+  const [name, description, messageName] = service;
+  const article = document.createElement("article");
+  article.className = "service-card";
+  article.dataset.search = `${name} ${description} ${category.title}`.toLowerCase();
+  article.innerHTML = `
+    <div class="service-card__top"><span class="service-icon">${icons[category.icon]}</span><span class="service-card__arrow" aria-hidden="true">↗</span></div>
+    <div class="service-card__content"><span class="service-card__category">${category.title}</span><h4>${name}</h4><p>${description}</p></div>
+    <a class="service-enquire js-whatsapp" href="#contact" data-message="Hello, I would like to enquire about ${messageName}. Please share the details.">Enquire on WhatsApp <span aria-hidden="true">→</span></a>`;
+  return article;
+}
+
+function renderServices() {
+  const root = document.getElementById("service-groups");
+  root.innerHTML = "";
+  serviceGroups.forEach((category) => {
+    const section = document.createElement("section");
+    section.className = "service-group";
+    section.dataset.category = category.key;
+    const heading = document.createElement("div");
+    heading.className = "service-group__heading";
+    heading.innerHTML = `<div><span class="service-group__eyebrow">${category.services.length.toString().padStart(2, "0")} SERVICES</span><h3>${category.title}</h3><p>${category.description}</p></div><span class="service-group__icon">${icons[category.icon]}</span>`;
+    const grid = document.createElement("div");
+    grid.className = "service-grid";
+    category.services.forEach((service) => grid.appendChild(serviceCard(service, category)));
+    section.append(heading, grid);
+    root.appendChild(section);
+  });
+  document.querySelectorAll(".js-whatsapp[data-message]").forEach((link) => setWhatsAppLink(link, link.dataset.message));
+  document.querySelectorAll(".js-call").forEach(setCallLink);
+}
+
+function updateBusinessDetails() {
+  const name = BUSINESS.name || "Easy Document Solutions";
+  const shortName = name.replace(/\s+Solutions$/i, "");
+  document.title = `${name} | Your Documents, Our Support`;
+  document.getElementById("brand-name").textContent = shortName;
+  document.getElementById("footer-brand-name").textContent = shortName;
+  document.getElementById("footer-business-name").textContent = name;
+  document.getElementById("contact-address").textContent = BUSINESS.address || "Add your shop address";
+  document.getElementById("contact-area").textContent = BUSINESS.area || "Add your area / city";
+  document.getElementById("contact-hours").textContent = BUSINESS.workingHours || "Add your working hours";
+  const phone = BUSINESS.phoneNumber || BUSINESS.whatsappNumber;
+  document.getElementById("contact-phone").textContent = isValidPhone(phone) ? `+${cleanPhone(phone)}` : "Add your contact number";
+  document.getElementById("top-location").textContent = BUSINESS.area || "Online and in-person assistance";
+  const mapLink = document.getElementById("map-link");
+  if (BUSINESS.mapUrl && /^https:\/\//i.test(BUSINESS.mapUrl)) {
+    mapLink.href = BUSINESS.mapUrl;
+    mapLink.classList.remove("is-placeholder");
+  } else {
+    mapLink.href = "#contact";
+    mapLink.classList.add("is-placeholder");
+  }
+  document.getElementById("current-year").textContent = new Date().getFullYear();
+}
+
+function filterServices() {
+  const term = document.getElementById("service-search").value.trim().toLowerCase();
+  const selected = document.querySelector(".filter-chip.is-selected")?.dataset.filter || "all";
+  let visibleCount = 0;
+  document.querySelectorAll(".service-group").forEach((group) => {
+    const categoryMatch = selected === "all" || group.dataset.category === selected;
+    let groupVisible = false;
+    group.querySelectorAll(".service-card").forEach((card) => {
+      const match = categoryMatch && (!term || card.dataset.search.includes(term));
+      card.hidden = !match;
+      if (match) { groupVisible = true; visibleCount += 1; }
+    });
+    group.hidden = !groupVisible;
+  });
+  document.getElementById("no-results").hidden = visibleCount !== 0;
+}
+
+function setupInteractions() {
+  document.querySelectorAll(".js-whatsapp").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (link.dataset.notConfigured === "true" || !whatsappUrl(link.dataset.message || "Hello, I would like to enquire about your services.")) {
+        event.preventDefault();
+        showToast("WhatsApp number is not configured yet. Add it in config.js before publishing.");
+      }
+    });
+  });
+  document.querySelectorAll(".js-call").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (link.dataset.notConfigured === "true") {
+        event.preventDefault();
+        showToast("Phone number is not configured yet. Add it in config.js before publishing.");
+      }
+    });
+  });
+
+  const toggle = document.getElementById("menu-toggle");
+  const nav = document.getElementById("primary-nav");
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    toggle.setAttribute("aria-label", open ? "Open navigation" : "Close navigation");
+    nav.classList.toggle("is-open", !open);
+  });
+  nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    nav.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+  }));
+
+  document.querySelectorAll(".filter-chip").forEach((chip) => chip.addEventListener("click", () => {
+    document.querySelectorAll(".filter-chip").forEach((item) => item.classList.remove("is-selected"));
+    chip.classList.add("is-selected");
+    filterServices();
+  }));
+  document.getElementById("service-search").addEventListener("input", filterServices);
+  document.getElementById("clear-search").addEventListener("click", () => {
+    document.getElementById("service-search").value = "";
+    document.querySelector('[data-filter="all"]').click();
+    filterServices();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+      event.preventDefault();
+      document.getElementById("service-search").focus();
+    }
+    if (event.key === "Escape") {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  const links = document.querySelectorAll(".nav-link");
+  const sections = [...document.querySelectorAll("main section[id]")];
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          links.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`));
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    sections.forEach((section) => observer.observe(section));
+  }
+}
+
+function initializeWebsite() {
+  renderServices();
+  updateBusinessDetails();
+  setupInteractions();
+  filterServices();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializeWebsite, { once: true });
+} else {
+  initializeWebsite();
+}
+
+  </script>
+</body>
+</html>
