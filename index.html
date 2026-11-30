@@ -58,7 +58,7 @@ svg { display: block; }
 .nav-link.is-active::after { position: absolute; content: ''; height: 3px; left: 0; right: 0; bottom: -29px; border-radius: 3px; background: var(--yellow-2); }
 .button { min-height: 48px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent; border-radius: 13px; font-size: 13px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
 .button:hover { transform: translateY(-2px); }
-.button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+.button svg, .mobile-cta svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
 .button--nav { min-height: 42px; padding: 0 16px; background: var(--navy); color: #fff; border-radius: 11px; font-size: 12px; box-shadow: 0 7px 18px rgba(16,37,74,.14); }
 .button--primary { background: var(--yellow); color: var(--navy); box-shadow: 0 9px 22px rgba(245,189,47,.24); }
 .button--primary:hover, .button--yellow:hover { background: #ffdc70; box-shadow: 0 12px 28px rgba(245,189,47,.28); }
@@ -202,7 +202,7 @@ svg { display: block; }
   .contact-section { padding-top: 0; padding-bottom: 50px; }.contact-panel { grid-template-columns: 1fr; border-radius: 19px; }.contact-main { padding: 36px 25px 31px; }.contact-main h2 { font-size: 38px; }.contact-main > p { font-size: 10px; }.contact-actions { display: grid; grid-template-columns: 1fr 1fr; }.contact-details { padding: 27px 25px; gap: 19px; }.contact-detail b { font-size: 11px; }
   .disclaimer-inner { padding: 14px 0; }.disclaimer-inner p { font-size: 8px; }
   .footer-top { flex-wrap: wrap; gap: 12px 18px; padding: 25px 0 19px; }.footer-tagline { font-size: 9px; }.footer-links { width: 100%; order: 3; margin: 6px 0 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); justify-content: space-between; gap: 8px; }.footer-links a { font-size: 9px; }.footer-bottom { flex-direction: column; gap: 4px; padding-bottom: 17px; font-size: 8px; }
-  .mobile-cta { position: fixed; z-index: 150; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1.2fr .8fr; gap: 8px; padding: var(--mobile-cta-padding) 14px calc(var(--mobile-cta-padding) + env(safe-area-inset-bottom, 0px)); border-top: 1px solid #e8edf4; background: rgba(255,255,255,.96); backdrop-filter: blur(15px); box-shadow: 0 -8px 25px rgba(16,37,74,.08); }.mobile-cta a { min-height: var(--mobile-cta-button-height); display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 11px; font-size: 11px; font-weight: 800; }.mobile-cta__whatsapp { background: var(--yellow); color: var(--navy); }.mobile-cta__call { background: var(--navy); color: #fff; }.mobile-cta a span { font-size: 14px; }
+  .mobile-cta { position: fixed; z-index: 150; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1.2fr .8fr; gap: 8px; padding: var(--mobile-cta-padding) 14px calc(var(--mobile-cta-padding) + env(safe-area-inset-bottom, 0px)); border-top: 1px solid #e8edf4; background: rgba(255,255,255,.96); backdrop-filter: blur(15px); box-shadow: 0 -8px 25px rgba(16,37,74,.08); }.mobile-cta a { min-height: var(--mobile-cta-button-height); display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 11px; font-size: 11px; font-weight: 800; }.mobile-cta__whatsapp { background: var(--yellow); color: var(--navy); }.mobile-cta__call { background: var(--navy); color: #fff; }
   .toast { bottom: calc(var(--mobile-cta-height) + var(--netlify-badge-clearance) + 16px); font-size: 10px; }
 }
 @media (max-width: 380px) {
@@ -373,7 +373,16 @@ svg { display: block; }
     <div class="container footer-bottom"><span>© <span id="current-year"></span> <span id="footer-business-name">Easy Document Solutions</span>. All rights reserved.</span><span>Made to make things simpler.</span></div>
   </footer>
 
-  <div class="mobile-cta" aria-label="Quick contact actions"><a class="mobile-cta__whatsapp js-whatsapp" href="#contact" data-message="Hello, I visited your website and would like assistance."><span>◉</span> WhatsApp</a><a class="mobile-cta__call js-call" href="#contact"><span>⌕</span> Call now</a></div>
+  <div class="mobile-cta" aria-label="Quick contact actions">
+    <a class="mobile-cta__whatsapp js-whatsapp" href="#contact" data-message="Hello, I visited your website and would like assistance.">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.8a8.1 8.1 0 0 1-11.9 7.1L4 20l1.1-4.1A8.1 8.1 0 1 1 20.2 11.8Z"/><path d="M9 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5.8 1.2 1.5 2 1.9.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .3-.2 1.2-.8 1.6-.5.4-1.1.6-1.8.4-.7-.2-1.6-.6-2.8-1.7-1.4-1.3-2.3-2.9-2.6-3.7-.3-.8 0-1.6.4-2.2Z"/></svg>
+      WhatsApp
+    </a>
+    <a class="mobile-cta__call js-call" href="#contact">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8 9.4 7a1.6 1.6 0 0 1-.1 2l-1.2 1.3a14 14 0 0 0 5.6 5.6l1.3-1.2a1.6 1.6 0 0 1 2-.1l3.2 2.4a1.7 1.7 0 0 1 .5 2.1l-.8 1.6a2 2 0 0 1-2 1.1A18.5 18.5 0 0 1 2.2 5.9a2 2 0 0 1 1.1-2l1.6-.8A1.7 1.7 0 0 1 7 3.8Z"/></svg>
+      Call now
+    </a>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
 /* Business contact details. Phone numbers use India's country code (91). */
