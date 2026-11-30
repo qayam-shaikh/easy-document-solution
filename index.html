@@ -134,10 +134,11 @@ svg { display: block; }
 .service-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 13px; }
 .service-card { min-height: 200px; display: flex; flex-direction: column; padding: 17px; border: 1px solid #e8edf4; border-radius: 16px; background: #fff; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
 .service-card:hover { transform: translateY(-4px); border-color: #cfdbef; box-shadow: 0 14px 33px rgba(16,37,74,.07); }
+.service-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .service-card[hidden], .service-group[hidden] { display: none !important; }
 .service-card__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }.service-icon { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: var(--blue); background: #eff4ff; }.service-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }.service-card__arrow { color: #bcc5d2; font-size: 15px; transition: color .2s; }.service-card:hover .service-card__arrow { color: var(--blue); }
 .service-card__category { display: block; color: #9aa4b4; text-transform: uppercase; letter-spacing: .12em; font-size: 8px; font-weight: 800; }.service-card h4 { margin: 5px 0 5px; color: var(--navy); font-size: 13px; line-height: 1.35; letter-spacing: -.02em; }.service-card p { margin: 0 0 13px; color: #8390a2; font-size: 10px; line-height: 1.55; }
-.service-enquire { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid #edf0f4; color: var(--blue); font-size: 10px; font-weight: 800; }.service-enquire span { font-size: 14px; transition: transform .2s; }.service-enquire:hover span { transform: translateX(3px); }
+.service-enquire { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid #edf0f4; color: var(--blue); font-size: 10px; font-weight: 800; }.service-enquire span { font-size: 14px; transition: transform .2s; }.service-card:is(:hover, :focus-visible) .service-enquire span { transform: translateX(3px); }
 .services-help { display: flex; align-items: center; gap: 12px; margin-top: 33px; padding: 18px 20px; border: 1px solid #e7edf5; border-radius: 15px; background: #f9fbff; }.help-mark { width: 30px; height: 30px; display: grid; place-items: center; flex: 0 0 auto; color: var(--navy); background: var(--yellow); border-radius: 50%; font-size: 15px; font-weight: 900; }.services-help > span:nth-child(2) { display: flex; flex-direction: column; line-height: 1.5; }.services-help b { color: var(--navy); font-size: 11px; }.services-help small { color: #8a95a5; font-size: 10px; }.text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-size: 11px; font-weight: 800; }.services-help .text-link { margin-left: auto; white-space: nowrap; }.text-link span { transition: transform .2s; }.text-link:hover span { transform: translateX(4px); }
 .no-results { padding: 45px 15px; text-align: center; border: 1px dashed #dfe6f0; border-radius: 16px; color: var(--muted); }.no-results-icon { display: block; color: #91a8d4; font-size: 38px; line-height: 1; }.no-results b { display: block; margin-top: 10px; color: var(--navy); }.no-results p { margin: 4px 0 12px; font-size: 12px; }.text-button { padding: 5px 10px; border: 0; background: none; color: var(--blue); font-weight: 800; cursor: pointer; }
 
@@ -299,7 +300,7 @@ svg { display: block; }
       <div class="container">
         <div class="section-heading section-heading--row">
           <div><div class="eyebrow"><span class="eyebrow-line"></span> WHAT WE OFFER</div><h2>Services for your<br><span>everyday needs.</span></h2></div>
-          <p>Find the service you need and tap <strong>Enquire on WhatsApp</strong>. Your message will be prepared for you — just press send.</p>
+          <p>Tap any service card to open WhatsApp with a message about that service. Review it, then press <strong>Send</strong>.</p>
         </div>
 
         <div class="service-toolbar">
@@ -397,14 +398,14 @@ const serviceGroups = [
     description: "Assistance with common identity and government card services.",
     icon: "id",
     services: [
-      ["Aadhaar Card", "New application and update assistance", "Aadhaar card"],
-      ["PAN Card", "New PAN and correction assistance", "PAN card"],
-      ["Voter ID Card", "New registration and correction assistance", "Voter ID card"],
-      ["Ayushman Bharat Card", "Help with the Ayushman Bharat card process", "Ayushman Bharat card"],
-      ["ABHA Health Card", "Assistance with ABHA health ID services", "ABHA Health Card"],
-      ["e-Shram Card", "Assistance with e-Shram registration", "e-Shram card"],
-      ["Labour Card", "Labour card service assistance", "Labour card"],
-      ["Ration Card", "New ration card and correction assistance", "Ration card"]
+      ["Aadhaar Card", "New application and update assistance"],
+      ["PAN Card", "New PAN and correction assistance"],
+      ["Voter ID Card", "New registration and correction assistance"],
+      ["Ayushman Bharat Card", "Help with the Ayushman Bharat card process"],
+      ["ABHA Health Card", "Assistance with ABHA health ID services"],
+      ["e-Shram Card", "Assistance with e-Shram registration"],
+      ["Labour Card", "Labour card service assistance"],
+      ["Ration Card", "New ration card and correction assistance"]
     ]
   },
   {
@@ -413,11 +414,11 @@ const serviceGroups = [
     description: "Get guidance on certificate-related services and processes.",
     icon: "certificate",
     services: [
-      ["Age, Nationality & Domicile Certificate", "Assistance with certificate applications", "Age, Nationality and Domicile Certificate"],
-      ["Income Certificate", "Assistance with income certificate applications", "Income Certificate"],
-      ["Maharashtra Rahivasi Dakhla", "Assistance with Maharashtra residence proof", "Maharashtra Rahivasi Dakhla"],
-      ["Senior Citizen Certificate", "Assistance with senior citizen certificate services", "Senior Citizen Certificate"],
-      ["Disability Certificate", "Guidance for disability certificate services", "Disability Certificate"]
+      ["Age, Nationality & Domicile Certificate", "Assistance with certificate applications"],
+      ["Income Certificate", "Assistance with income certificate applications"],
+      ["Maharashtra Rahivasi Dakhla", "Assistance with Maharashtra residence proof"],
+      ["Senior Citizen Certificate", "Assistance with senior citizen certificate services"],
+      ["Disability Certificate", "Guidance for disability certificate services"]
     ]
   },
   {
@@ -426,8 +427,8 @@ const serviceGroups = [
     description: "Enquire about name-change documentation and related assistance.",
     icon: "legal",
     services: [
-      ["Gazette Name Change", "Assistance with Gazette name-change process", "Gazette Name Change"],
-      ["Name Change Affidavit", "Enquire about name-change affidavit assistance", "Name Change Affidavit"]
+      ["Gazette Name Change", "Assistance with Gazette name-change process"],
+      ["Name Change Affidavit", "Enquire about name-change affidavit assistance"]
     ]
   },
   {
@@ -436,8 +437,8 @@ const serviceGroups = [
     description: "Get in touch for railway and flight booking assistance.",
     icon: "travel",
     services: [
-      ["Railway Ticket Booking", "Railway ticket booking assistance", "Railway Ticket Booking", "railway"],
-      ["Flight Ticket Booking", "Flight ticket booking assistance", "Flight Ticket Booking", "flight"]
+      ["Railway Ticket Booking", "Railway ticket booking assistance", "railway"],
+      ["Flight Ticket Booking", "Flight ticket booking assistance", "flight"]
     ]
   },
   {
@@ -446,14 +447,14 @@ const serviceGroups = [
     description: "Everyday online, document and printing support.",
     icon: "digital",
     services: [
-      ["Online Form Filling", "Help completing online forms", "Online Form Filling"],
-      ["Photocopy / Xerox", "Black-and-white document photocopying", "Photocopy / Xerox"],
-      ["Colour Printout", "Colour document and image printing", "Colour Printout"],
-      ["Lamination", "Document and photo lamination", "Lamination"],
-      ["Scanning", "Scan paper documents to digital files", "Scanning"],
-      ["Passport Size Photo", "Passport-size photo service", "Passport Size Photo"],
-      ["PDF to Word / Word to PDF", "Convert documents between PDF and Word", "PDF to Word or Word to PDF"],
-      ["Address Change", "Assistance with address-change processes", "Address Change"]
+      ["Online Form Filling", "Help completing online forms"],
+      ["Photocopy / Xerox", "Black-and-white document photocopying"],
+      ["Colour Printout", "Colour document and image printing"],
+      ["Lamination", "Document and photo lamination"],
+      ["Scanning", "Scan paper documents to digital files"],
+      ["Passport Size Photo", "Passport-size photo service"],
+      ["PDF to Word / Word to PDF", "Convert documents between PDF and Word"],
+      ["Address Change", "Assistance with address-change processes"]
     ]
   }
 ];
@@ -512,15 +513,17 @@ function showToast(message) {
 }
 
 function serviceCard(service, category) {
-  const [name, description, messageName, icon = category.icon] = service;
-  const article = document.createElement("article");
-  article.className = "service-card";
-  article.dataset.search = `${name} ${description} ${category.title}`.toLowerCase();
-  article.innerHTML = `
+  const [name, description, icon = category.icon] = service;
+  const card = document.createElement("a");
+  card.className = "service-card js-whatsapp";
+  card.setAttribute("aria-label", `Enquire on WhatsApp about ${name}`);
+  card.dataset.search = `${name} ${description} ${category.title}`.toLowerCase();
+  card.dataset.message = `Hello, I'd like help with this service:\n\nService: ${name}\n\nCould you please share the requirements, cost, and next steps?`;
+  card.innerHTML = `
     <div class="service-card__top"><span class="service-icon">${icons[icon]}</span><span class="service-card__arrow" aria-hidden="true">↗</span></div>
     <div class="service-card__content"><span class="service-card__category">${category.title}</span><h4>${name}</h4><p>${description}</p></div>
-    <a class="service-enquire js-whatsapp" href="#contact" data-message="Hello, I would like to enquire about ${messageName}. Please share the details.">Enquire on WhatsApp <span aria-hidden="true">→</span></a>`;
-  return article;
+    <span class="service-enquire">Enquire on WhatsApp <span aria-hidden="true">→</span></span>`;
+  return card;
 }
 
 function renderServices() {
