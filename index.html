@@ -436,8 +436,8 @@ const serviceGroups = [
     description: "Get in touch for railway and flight booking assistance.",
     icon: "travel",
     services: [
-      ["Railway Ticket Booking", "Railway ticket booking assistance", "Railway Ticket Booking"],
-      ["Flight Ticket Booking", "Flight ticket booking assistance", "Flight Ticket Booking"]
+      ["Railway Ticket Booking", "Railway ticket booking assistance", "Railway Ticket Booking", "railway"],
+      ["Flight Ticket Booking", "Flight ticket booking assistance", "Flight Ticket Booking", "flight"]
     ]
   },
   {
@@ -462,7 +462,9 @@ const icons = {
   id: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.2"/><circle cx="8.5" cy="11" r="2.1"/><path d="M5.5 16c.6-1.5 1.6-2.2 3-2.2s2.4.7 3 2.2M14 10h4M14 14h4"/></svg>',
   certificate: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 12h8M8 16h5"/><circle cx="17.5" cy="17.5" r="2.4"/><path d="m16.5 19.5-.5 2 1.5-1 1.5 1-.5-2"/></svg>',
   legal: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v5M15 3v5h4M8 12h5M8 16h4M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="m15 17 4-4 2 2-4 4-3 1Z"/></svg>',
-  travel: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 14 8-2.5V4.7a1.7 1.7 0 0 1 3.4 0v5.7l6.2 2.1a1.5 1.5 0 0 1 0 2.8l-6.2 1.1v3.3l-2.1 1.1-2.1-3.8-5.3 1-1.2-1.5 4-2.8L3 15.7Z"/></svg>',
+  travel: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6V6Z"/><path d="M15 9v1m0 4v1"/></svg>',
+  railway: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14m-7-8v8M8 18l-2.5 3m10.5-3 2.5 3M7 20h10"/><circle cx="8.5" cy="14.5" r=".8" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r=".8" fill="currentColor" stroke="none"/></svg>',
+  flight: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-1.1 0-2 1-2 2.2v5.4l-7 4.4v2l7-2v3.7l-2.5 2v1.3l4.5-1.2 4.5 1.2v-1.3l-2.5-2v-3.7l7 2v-2l-7-4.4V4.7c0-1.2-.9-2.2-2-2.2Z"/></svg>',
   digital: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 8h10M7 12h6"/></svg>'
 };
 
@@ -510,12 +512,12 @@ function showToast(message) {
 }
 
 function serviceCard(service, category) {
-  const [name, description, messageName] = service;
+  const [name, description, messageName, icon = category.icon] = service;
   const article = document.createElement("article");
   article.className = "service-card";
   article.dataset.search = `${name} ${description} ${category.title}`.toLowerCase();
   article.innerHTML = `
-    <div class="service-card__top"><span class="service-icon">${icons[category.icon]}</span><span class="service-card__arrow" aria-hidden="true">↗</span></div>
+    <div class="service-card__top"><span class="service-icon">${icons[icon]}</span><span class="service-card__arrow" aria-hidden="true">↗</span></div>
     <div class="service-card__content"><span class="service-card__category">${category.title}</span><h4>${name}</h4><p>${description}</p></div>
     <a class="service-enquire js-whatsapp" href="#contact" data-message="Hello, I would like to enquire about ${messageName}. Please share the details.">Enquire on WhatsApp <span aria-hidden="true">→</span></a>`;
   return article;
